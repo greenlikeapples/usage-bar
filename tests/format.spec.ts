@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 
 import {
-  appendSample, barWidth, clockTime, elapsed, face, filled, glide, paceRatio, peaks, quip, rate, reached, runsDryAt, spark, tone, untilReset,
+  appendSample, barWidth, clockTime, elapsed, face, filled, glide, mergeHistory, paceRatio, peaks, quip, rate, reached, runsDryAt, spark, tone, untilReset,
 } from '../hooks/format.ts'
 
 const H = 3600_000
@@ -131,4 +131,10 @@ test('quip is stable per window and speaks the language', () => {
   assert.equal(quip('2026-10-05T17:30:00Z'), quip('2026-10-05T17:30:00Z'))
   assert.notEqual(quip('x', 'en'), quip('x', 'de'))
   assert.ok(quip(undefined).length > 0)
+})
+
+test('mergeHistory keeps both sides, one sample per time, oldest first', () => {
+  const m = mergeHistory({ seven_day: [[1, 10], [3, 30]] }, { seven_day: [[2, 20], [3, 30]], five_hour: [[5, 1]] })
+  assert.deepEqual(m.seven_day, [[1, 10], [2, 20], [3, 30]])
+  assert.deepEqual(m.five_hour, [[5, 1]])
 })

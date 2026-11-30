@@ -3,13 +3,15 @@
 A Claude Code mod that shows your usage limit as one quiet line under the prompt:
 
 ```
-████████████████████  40%   ↻ 5d 14h   ↗ 1.2%/h   ⊘ Wed 20:08
+████████████████████  41%   ⊘ Wed 20:08   ↗ 1.2%/h   ↻ 5d 14h
 ```
 
 - **bar + %**: how much of the limit you've used (mid grey used, paler grey left)
-- **↻ 5d 14h**: time until it resets
-- **↗ 1.2%/h**: how fast you're using it
 - **⊘ Wed 20:08**: when it runs out at your current pace (shown only if that's before the reset)
+- **↗ 1.2%/h**: how fast you're using it
+- **↻ 5d 14h**: time until it resets
+
+The rate and run-out time appear once the mod has a few readings (after ten minutes or so of use).
 
 Everything is drawn in one quiet grey.
 `/usage-bar help` lists the commands (styles, compact mode, sound, toasts).

@@ -86,10 +86,10 @@ export function rowSegs(i: RowInput): Seg[] {
     )
   }
   if (prefs.face) out.push({ text: ` ${face(real, paceRatio(real, frac))}` })
-  // percent, then reset countdown, use per hour, and run-out time, with room between them
-  if (until) out.push({ text: compact ? ` ↻${until}` : `   ↻ ${until}`, color: GREY })
-  if (r && !compact) out.push({ text: `   ↗ ${num1(r.perHour, lang)}%/h`, color: GREY })
+  // percent, then run-out time, use per hour, and reset countdown, with room between them
   if (dry) out.push(compact ? { text: ' ⊘', color: GREY } : { text: `   ${T[lang].dry(clockTime(dry, now, lang))}`, color: GREY })
+  if (r && !compact) out.push({ text: `   ↗ ${num1(r.perHour, lang)}%/h`, color: GREY })
+  if (until) out.push({ text: compact ? ` ↻${until}` : `   ↻ ${until}`, color: GREY })
   return out
 }
 

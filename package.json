@@ -1,6 +1,6 @@
 {
   "name": "usage-bar",
-  "version": "0.5.4",
+  "version": "0.5.5",
   "private": true,
   "description": "Claude Code mod: your usage limit as one quiet bar under the prompt (simplified fork of usage-bars)",
   "type": "module",

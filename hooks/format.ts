@@ -129,6 +129,17 @@ export function runsDryAt(r: Rate | undefined, resetsAt: string | undefined): nu
   return r.emptyAt < at ? r.emptyAt : undefined
 }
 
+/** Both histories' samples, one per time, oldest first: so no session's save drops another's. */
+export function mergeHistory(a: History, b: History): History {
+  const out: History = {}
+  for (const kind of new Set([...Object.keys(a), ...Object.keys(b)])) {
+    const byTime = new Map<number, Sample>()
+    for (const s of [...(a[kind] ?? []), ...(b[kind] ?? [])]) byTime.set(s[0], s)
+    out[kind] = [...byTime.values()].sort((x, y) => x[0] - y[0]).slice(-3000)
+  }
+  return out
+}
+
 export function appendSample(h: History, kind: string, s: Sample, now: number): History {
   const keepFrom = now - 8 * 86400_000
   const list = (h[kind] ?? []).filter(([t]) => t >= keepFrom)

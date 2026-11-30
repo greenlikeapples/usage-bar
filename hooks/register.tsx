@@ -12,6 +12,7 @@ import {
   barWidth,
   clockTime,
   glide,
+  mergeHistory,
   peaks,
   pick,
   quip,
@@ -117,7 +118,8 @@ async function apply($: EngineInterface, next: readonly Limit[], now: number): P
   const motion = { ...(await read($, motionA)) }
   const deltas = { ...(await read($, deltasA)) }
   const party = { ...(await read($, partyA)) }
-  let history = await read($, historyA)
+  // Merge what's saved, so another session's (or an import's) readings are kept.
+  let history = mergeHistory(((await $.store.get('history')) ?? {}) as History, await read($, historyA))
   const warned = ((await $.store.get('warned')) ?? {}) as Record<string, number>
   let warnedChanged = false
   let sound: string | undefined

@@ -4,6 +4,14 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.5.5] - 2026-11-30
+
+### Changed
+- Order is percent, run-out time (⊘), use per hour (↗), then reset countdown (↻).
+
+### Fixed
+- Saving history merges with what is already saved, so two sessions no longer wipe each other's readings.
+
 ## [0.5.4] - 2026-11-30
 
 ### Changed
