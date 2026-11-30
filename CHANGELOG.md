@@ -4,6 +4,11 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.5.4] - 2026-11-30
+
+### Changed
+- The unused part of the bar is a light warm grey (#dddbd4), close to the app's sidebar.
+
 ## [0.5.3] - 2026-11-30
 
 ### Changed

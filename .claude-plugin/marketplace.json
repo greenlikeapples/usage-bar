@@ -11,7 +11,7 @@
       "name": "usage-bar",
       "source": "./",
       "description": "Your Claude Code usage limit as one quiet bar under the prompt: percent, time to reset, when it runs out, and use per hour. A simplified fork of usage-bars by Martin Pfeffer.",
-      "version": "0.5.3",
+      "version": "0.5.4",
       "license": "MIT",
       "category": "productivity"
     }

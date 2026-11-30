@@ -13,8 +13,8 @@ export const RED = GREY
 const MARK = GREY
 /** The bar's used part. */
 export const BAR_USED = GREY
-/** The bar's unused part: a pale, quieter grey. */
-export const BAR_LEFT = '#3d434a'
+/** The bar's unused part: a light warm grey, close to the app's sidebar. */
+export const BAR_LEFT = '#dddbd4'
 const TICK = '#ffffff'
 const TRACK = '#30363d'
 /** The pace mark drawn through a filled cell: a thin line on the fill colour. */

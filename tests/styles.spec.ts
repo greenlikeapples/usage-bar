@@ -10,7 +10,7 @@ const width = (s: string) => [...s].length
 test('bars: one solid shape, used and unused in whole cells', () => {
   for (const p of [0, 25, 100]) assert.equal(text(drawStyle('bars', p, 10, ctx)), '██████████')
   const segs = drawStyle('bars', 25, 10, ctx)
-  assert.deepEqual(segs.map(s => [s.text.length, s.color]), [[3, '#8b949e'], [7, '#3d434a']])
+  assert.deepEqual(segs.map(s => [s.text.length, s.color]), [[3, '#8b949e'], [7, '#dddbd4']])
 })
 
 test('bars: no pace mark, even when a pace is given', () => {
@@ -27,7 +27,7 @@ test('the pace mark inside a filled bar is a thin line on the fill, not a block'
 
 test('empty cells stay visible in every bar-like style', () => {
   for (const style of ['battery', 'beer'] as const) assert.ok(text(drawStyle(style, 50, 10, ctx)).includes('░'), style)
-  assert.equal(drawStyle('bars', 50, 10, ctx).at(-1)!.color, '#3d434a')
+  assert.equal(drawStyle('bars', 50, 10, ctx).at(-1)!.color, '#dddbd4')
 })
 
 test('bars: the used part in the line grey', () => {
