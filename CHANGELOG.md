@@ -4,6 +4,12 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.5.8] - 2026-11-30
+
+### Changed
+- Back to the black square (■); the medium one drew smaller on the desktop.
+- Readouts are spaced with layout margins, since the desktop drops leading spaces inside text.
+
 ## [0.5.7] - 2026-11-30
 
 ### Changed

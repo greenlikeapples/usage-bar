@@ -1,7 +1,8 @@
 import type { Style } from '../types'
 import { clamp } from './format'
 
-export type Seg = { text: string; color?: string; bg?: string; dim?: boolean; bold?: boolean }
+/** `gap`: starts a new readout, drawn with a margin before it (the desktop drops leading spaces). */
+export type Seg = { text: string; color?: string; bg?: string; dim?: boolean; bold?: boolean; gap?: boolean }
 
 export const STYLES: readonly Style[] = ['bars', 'pacman', 'beer', 'tank', 'battery', 'hourglass']
 
@@ -12,8 +13,8 @@ export const YELLOW = GREY
 export const RED = GREY
 const MARK = GREY
 /** The bar's used part. */
-/** A bar cell: the medium square, text style (FE0E) so it is never drawn as an emoji. */
-export const SQUARE = '\u25FC\uFE0E'
+/** A bar cell: the black square (U+25A0); U+25FC drew smaller on the desktop. */
+export const SQUARE = '\u25A0'
 export const BAR_USED = GREY
 /** The bar's unused part: a light warm grey, close to the app's sidebar. */
 export const BAR_LEFT = '#dddbd4'
@@ -32,7 +33,7 @@ export function merge(segs: readonly Seg[]): Seg[] {
   const out: Seg[] = []
   for (const s of segs) {
     const last = out[out.length - 1]
-    if (last && last.color === s.color && last.bg === s.bg && last.dim === s.dim && last.bold === s.bold) {
+    if (last && !s.gap && last.color === s.color && last.bg === s.bg && last.dim === s.dim && last.bold === s.bold) {
       out[out.length - 1] = { ...last, text: last.text + s.text }
     } else out.push({ ...s })
   }

@@ -394,13 +394,28 @@ export const register: Register = (on, options) => {
       </Text>
     )
 
+    // Readouts split where a run starts a new one (`gap`): each is its own Box with a margin,
+    // since the desktop drops leading spaces inside a Text.
+    const groups = (segs: Seg[]): Seg[][] => {
+      const out: Seg[][] = []
+      for (const s of segs) {
+        if (s.gap || out.length === 0) out.push([])
+        out[out.length - 1]!.push(s)
+      }
+      return out
+    }
+
     return (
       <Box flexDirection="column">
         {await next(e)}
         <Box key="usage-bar" flexDirection="row">
           {shown.map((w, i) => (
             <Box key={w.kind} flexDirection="row" marginRight={i < shown.length - 1 ? 3 : 0}>
-              <Text wrap="truncate-end">{segsOf(w.kind).map((s, j) => text(s, `${w.kind}-${j}`))}</Text>
+              {groups(segsOf(w.kind)).map((g, gi) => (
+                <Box key={`${w.kind}-g${gi}`} flexDirection="row" marginLeft={gi > 0 ? 2 : 0}>
+                  <Text wrap="truncate-end">{g.map((s, j) => text(s, `${w.kind}-${gi}-${j}`))}</Text>
+                </Box>
+              ))}
             </Box>
           ))}
         </Box>

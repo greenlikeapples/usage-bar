@@ -1,6 +1,6 @@
 {
   "name": "usage-bar",
-  "version": "0.5.7",
+  "version": "0.5.8",
   "description": "Your Claude Code usage limit as one quiet bar under the prompt: percent, time to reset, when it runs out, and use per hour. A simplified fork of usage-bars by Martin Pfeffer.",
   "types": "./types/index.d.ts",
   "userConfig": {

@@ -16,8 +16,8 @@ const row = (over: Partial<Parameters<typeof rowSegs>[0]> = {}) =>
 test('a full row: label, bar, percent, face, countdown', () => {
   const t = row()
   assert.ok(t.startsWith('5h '))
-  assert.ok(t.includes('\u25FC'))
-  assert.ok(t.includes('\u2002\u200242%'))
+  assert.ok(t.includes('\u25A0'))
+  assert.ok(t.includes('42%'))
   assert.ok(t.includes('😎')) // 42 % with 44 % of the window gone
   assert.ok(t.endsWith('↻ 2h13m'))
 })
@@ -38,8 +38,8 @@ test('the delta shows in the line colour, then leaves', () => {
 
 test('the bar glides; with animation off it jumps', () => {
   const motion = { from: 10, to: 90, at: NOW }
-  assert.ok(row({ motion, limit: { kind: 'five_hour', percentUsed: 90 } }).includes('\u200210%'))
-  assert.ok(row({ motion, limit: { kind: 'five_hour', percentUsed: 90 }, prefs: { ...prefs, animation: false } }).includes('\u200290%'))
+  assert.ok(row({ motion, limit: { kind: 'five_hour', percentUsed: 90 } }).includes('10%'))
+  assert.ok(row({ motion, limit: { kind: 'five_hour', percentUsed: 90 }, prefs: { ...prefs, animation: false } }).includes('90%'))
 })
 
 test('a party replaces the bar for a moment', () => {
@@ -82,4 +82,12 @@ test('German: the line and the card switch language', () => {
   assert.ok(row({ prefs: de, partyAt: NOW - 100 }).includes('frisch aufgetankt'))
   const card = detailText([{ kind: 'seven_day', percentUsed: 1 }], {}, NOW, 'de')
   assert.ok(card.includes('Reset offen'))
+})
+
+test('each readout after the bar starts a new spaced group, with no leading spaces', () => {
+  const H2 = 3600_000
+  const segs = rowSegs({ limit: { kind: 'seven_day', percentUsed: 41, resetsAt: new Date(NOW + 134 * H2).toISOString() }, prefs: { ...prefs, face: false }, now: NOW, width: 10, compact: false, history: { seven_day: [[NOW - 10 * H2, 28]] }, showLabel: false })
+  const starts = segs.filter(s => s.gap).map(s => s.text)
+  assert.deepEqual(starts.map(t => t[0]), ['4', '⊘', '↗', '↻'])
+  for (const t of starts) assert.equal(t, t.trimStart())
 })
