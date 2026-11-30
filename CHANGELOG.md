@@ -4,6 +4,12 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.5.3] - 2026-11-30
+
+### Changed
+- The bar is one solid shape: used in mid grey, unused in a paler grey, both the same height (whole cells).
+- Order is percent, reset countdown, use per hour (↗), then run-out time (⊘), with space between them.
+
 ## [0.5.2] - 2026-11-30
 
 ### Changed

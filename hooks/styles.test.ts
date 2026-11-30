@@ -6,9 +6,9 @@ const ctx = { chomp: false, second: 0 }
 
 describe('styles', () => {
   test('bars: eighth blocks give sub-cell resolution', async () => {
-    expect(text(drawStyle('bars', 0, 10, ctx))).toBe('░░░░░░░░░░')
+    expect(text(drawStyle('bars', 0, 10, ctx))).toBe('██████████')
     expect(text(drawStyle('bars', 100, 10, ctx))).toBe('██████████')
-    expect(text(drawStyle('bars', 25, 10, ctx))).toBe('██▌░░░░░░░')
+    expect(text(drawStyle('bars', 25, 10, ctx))).toBe('██████████')
   })
   test('bars: no pace mark', async () => {
     expect(text(drawStyle('bars', 10, 10, { ...ctx, pace: 0.5 })).includes('│')).toBe(false)

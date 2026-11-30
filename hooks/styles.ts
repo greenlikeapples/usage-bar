@@ -13,6 +13,8 @@ export const RED = GREY
 const MARK = GREY
 /** The bar's used part. */
 export const BAR_USED = GREY
+/** The bar's unused part: a pale, quieter grey. */
+export const BAR_LEFT = '#3d434a'
 const TICK = '#ffffff'
 const TRACK = '#30363d'
 /** The pace mark drawn through a filled cell: a thin line on the fill colour. */
@@ -44,7 +46,6 @@ export type StyleCtx = {
   second: number
 }
 
-const EIGHTHS = ' ▏▎▍▌▋▊▉'
 
 /** Cells (fractional) a value covers. */
 const cover = (p: number, width: number) => (clamp(p, 0, 100) / 100) * width
@@ -53,15 +54,10 @@ const markCell = (pace: number | undefined, width: number) =>
 
 function bars(p: number, width: number, ctx: StyleCtx): Seg[] {
   const c = cover(p, width)
-  const full = Math.floor(c)
-  const part = Math.floor((c - full) * 8)
+  // Whole cells only, both parts the same full block, so used and unused are one even shape.
+  const used = Math.round(c)
   const segs: Seg[] = []
-  for (let i = 0; i < width; i++) {
-    // Used in BAR_USED, the rest as faint squares.
-    if (i < full) segs.push({ text: '█', color: BAR_USED })
-    else if (i === full && part > 0) segs.push({ text: EIGHTHS[part]!, color: BAR_USED })
-    else segs.push({ text: '░', dim: true })
-  }
+  for (let i = 0; i < width; i++) segs.push({ text: '█', color: i < used ? BAR_USED : BAR_LEFT })
   return merge(segs)
 }
 
