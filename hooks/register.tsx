@@ -386,8 +386,10 @@ export const register: Register = (on, options) => {
         showLabel: shown.length > 1,
       })
 
+    // Each window is ONE Text with its coloured runs nested inside, so the desktop lays it out as a
+    // single line of text: no gap between runs (e.g. the two greys of the bar).
     const text = (s: Seg, k: string) => (
-      <Text key={k} color={s.color} backgroundColor={s.bg} dimColor={s.dim} bold={s.bold} wrap="truncate-end">
+      <Text key={k} color={s.color} backgroundColor={s.bg} dimColor={s.dim} bold={s.bold}>
         {s.text}
       </Text>
     )
@@ -398,7 +400,7 @@ export const register: Register = (on, options) => {
         <Box key="usage-bar" flexDirection="row">
           {shown.map((w, i) => (
             <Box key={w.kind} flexDirection="row" marginRight={i < shown.length - 1 ? 3 : 0}>
-              {segsOf(w.kind).map((s, j) => text(s, `${w.kind}-${j}`))}
+              <Text wrap="truncate-end">{segsOf(w.kind).map((s, j) => text(s, `${w.kind}-${j}`))}</Text>
             </Box>
           ))}
         </Box>

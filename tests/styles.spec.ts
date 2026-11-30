@@ -8,9 +8,9 @@ const ctx = { chomp: false, second: 0 }
 const width = (s: string) => [...s].length
 
 test('bars: one solid shape, used and unused in whole cells', () => {
-  for (const p of [0, 25, 100]) assert.equal(text(drawStyle('bars', p, 10, ctx)), '■■■■■■■■■■')
+  for (const p of [0, 25, 100]) assert.equal(text(drawStyle('bars', p, 10, ctx)), '\u25FC\uFE0E'.repeat(10))
   const segs = drawStyle('bars', 25, 10, ctx)
-  assert.deepEqual(segs.map(s => [s.text.length, s.color]), [[3, '#8b949e'], [7, '#dddbd4']])
+  assert.deepEqual(segs.map(s => [s.text.length, s.color]), [[6, '#8b949e'], [14, '#dddbd4']])
 })
 
 test('bars: no pace mark, even when a pace is given', () => {

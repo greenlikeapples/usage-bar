@@ -4,6 +4,13 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.5.7] - 2026-11-30
+
+### Changed
+- A slightly larger square (◼︎, text style) for each bar cell.
+- The line is drawn as one Text with nested runs, so there is no gap where the two greys meet.
+- Readouts are spaced with two en spaces, which the desktop keeps (it squashes runs of plain spaces).
+
 ## [0.5.6] - 2026-11-30
 
 ### Changed

@@ -12,6 +12,8 @@ export const YELLOW = GREY
 export const RED = GREY
 const MARK = GREY
 /** The bar's used part. */
+/** A bar cell: the medium square, text style (FE0E) so it is never drawn as an emoji. */
+export const SQUARE = '\u25FC\uFE0E'
 export const BAR_USED = GREY
 /** The bar's unused part: a light warm grey, close to the app's sidebar. */
 export const BAR_LEFT = '#dddbd4'
@@ -58,7 +60,7 @@ function bars(p: number, width: number, ctx: StyleCtx): Seg[] {
   // with a small gap between each, which reads like text.
   const used = Math.round(c)
   const segs: Seg[] = []
-  for (let i = 0; i < width; i++) segs.push({ text: '■', color: i < used ? BAR_USED : BAR_LEFT })
+  for (let i = 0; i < width; i++) segs.push({ text: SQUARE, color: i < used ? BAR_USED : BAR_LEFT })
   return merge(segs)
 }
 

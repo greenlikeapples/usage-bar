@@ -36,6 +36,9 @@ export type RowInput = {
   showLabel?: boolean
 }
 
+/** Space between readouts: two en spaces, which the desktop keeps (it squashes runs of plain spaces). */
+export const GAP = '\u2002\u2002'
+
 export const label = (kind: string) => WINDOWS.find(w => w.kind === kind)?.label ?? kind
 
 /**
@@ -71,10 +74,10 @@ export function rowSegs(i: RowInput): Seg[] {
   }
   if (!compact) {
     out.push(...drawStyle(prefs.style, p, width, { pace: undefined, chomp: isMoving && frame % 2 === 0, second: Math.floor(now / 1000) }))
-    out.push({ text: ' ' })
+    out.push({ text: GAP })
   }
   const t = tone(real)
-  out.push({ text: compact ? percentText(p).trimStart() : percentText(p), color: t === 'red' ? GREY : t === 'yellow' ? YELLOW : GREEN })
+  out.push({ text: percentText(p).trimStart(), color: t === 'red' ? GREY : t === 'yellow' ? YELLOW : GREEN })
   if (d && dAge < DELTA_MS) {
     const delta = ` +${Math.round(d.value)}%`
     out.push(
@@ -87,9 +90,9 @@ export function rowSegs(i: RowInput): Seg[] {
   }
   if (prefs.face) out.push({ text: ` ${face(real, paceRatio(real, frac))}` })
   // percent, then run-out time, use per hour, and reset countdown, with room between them
-  if (dry) out.push(compact ? { text: ' ⊘', color: GREY } : { text: `   ${T[lang].dry(clockTime(dry, now, lang))}`, color: GREY })
-  if (r && !compact) out.push({ text: `   ↗ ${num1(r.perHour, lang)}%/h`, color: GREY })
-  if (until) out.push({ text: compact ? ` ↻${until}` : `   ↻ ${until}`, color: GREY })
+  if (dry) out.push(compact ? { text: ' ⊘', color: GREY } : { text: `${GAP}${T[lang].dry(clockTime(dry, now, lang))}`, color: GREY })
+  if (r && !compact) out.push({ text: `${GAP}↗ ${num1(r.perHour, lang)}%/h`, color: GREY })
+  if (until) out.push({ text: compact ? ` ↻${until}` : `${GAP}↻ ${until}`, color: GREY })
   return out
 }
 

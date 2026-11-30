@@ -16,8 +16,8 @@ const row = (over: Partial<Parameters<typeof rowSegs>[0]> = {}) =>
 test('a full row: label, bar, percent, face, countdown', () => {
   const t = row()
   assert.ok(t.startsWith('5h '))
-  assert.ok(t.includes('■'))
-  assert.ok(t.includes(' 42%'))
+  assert.ok(t.includes('\u25FC'))
+  assert.ok(t.includes('\u2002\u200242%'))
   assert.ok(t.includes('😎')) // 42 % with 44 % of the window gone
   assert.ok(t.endsWith('↻ 2h13m'))
 })
@@ -38,8 +38,8 @@ test('the delta shows in the line colour, then leaves', () => {
 
 test('the bar glides; with animation off it jumps', () => {
   const motion = { from: 10, to: 90, at: NOW }
-  assert.ok(row({ motion, limit: { kind: 'five_hour', percentUsed: 90 } }).includes(' 10%'))
-  assert.ok(row({ motion, limit: { kind: 'five_hour', percentUsed: 90 }, prefs: { ...prefs, animation: false } }).includes(' 90%'))
+  assert.ok(row({ motion, limit: { kind: 'five_hour', percentUsed: 90 } }).includes('\u200210%'))
+  assert.ok(row({ motion, limit: { kind: 'five_hour', percentUsed: 90 }, prefs: { ...prefs, animation: false } }).includes('\u200290%'))
 })
 
 test('a party replaces the bar for a moment', () => {
