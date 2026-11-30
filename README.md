@@ -3,7 +3,7 @@
 A Claude Code mod that shows your usage limit as one quiet line under the prompt:
 
 ```
-████████████████████  41%   ⊘ Wed 20:08   ↗ 1.2%/h   ↻ 5d 14h
+■■■■■■■■■■■■■■■■■■■■  41%   ⊘ Wed 20:08   ↗ 1.2%/h   ↻ 5d 14h
 ```
 
 - **bar + %**: how much of the limit you've used (mid grey used, paler grey left)

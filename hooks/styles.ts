@@ -54,10 +54,11 @@ const markCell = (pace: number | undefined, width: number) =>
 
 function bars(p: number, width: number, ctx: StyleCtx): Seg[] {
   const c = cover(p, width)
-  // Whole cells only, both parts the same full block, so used and unused are one even shape.
+  // Whole cells only, every cell the same square, so used and unused are one even row of squares
+  // with a small gap between each, which reads like text.
   const used = Math.round(c)
   const segs: Seg[] = []
-  for (let i = 0; i < width; i++) segs.push({ text: '█', color: i < used ? BAR_USED : BAR_LEFT })
+  for (let i = 0; i < width; i++) segs.push({ text: '■', color: i < used ? BAR_USED : BAR_LEFT })
   return merge(segs)
 }
 

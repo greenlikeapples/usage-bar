@@ -16,7 +16,7 @@ const row = (over: Partial<Parameters<typeof rowSegs>[0]> = {}) =>
 test('a full row: label, bar, percent, face, countdown', () => {
   const t = row()
   assert.ok(t.startsWith('5h '))
-  assert.ok(t.includes('█'))
+  assert.ok(t.includes('■'))
   assert.ok(t.includes(' 42%'))
   assert.ok(t.includes('😎')) // 42 % with 44 % of the window gone
   assert.ok(t.endsWith('↻ 2h13m'))
