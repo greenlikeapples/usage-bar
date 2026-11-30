@@ -1,0 +1,21 @@
+{
+  "name": "usage-bar",
+  "version": "0.5.2",
+  "private": true,
+  "description": "Claude Code mod: your usage limit as one quiet bar under the prompt (simplified fork of usage-bars)",
+  "type": "module",
+  "license": "MIT",
+  "author": "Martin Pfeffer <martin.pfeffer@celox.io> (https://celox.io)",
+  "scripts": {
+    "test": "node --import tsx --test tests/*.spec.ts",
+    "test:engine": "claude plugin test .",
+    "validate": "claude plugin validate ."
+  },
+  "devDependencies": {
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "name": "usage-bar",
+  "version": "0.5.2",
+  "description": "Your Claude Code usage limit as one quiet bar under the prompt: percent, time to reset, when it runs out, and use per hour. A simplified fork of usage-bars by Martin Pfeffer.",
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "style": {
+      "type": "string",
+      "title": "Style",
+      "description": "How the bars look: bars, pacman, beer, tank, battery or hourglass (switch any time with /usage-bar style)",
+      "default": "bars"
+    },
+    "mode": {
+      "type": "string",
+      "title": "Display",
+      "description": "full: bars · compact: numbers only · off: hidden",
+      "default": "full"
+    },
+    "language": {
+      "type": "string",
+      "title": "Language",
+      "description": "Language of the line, toasts and commands: en or de",
+      "default": "en"
+    },
+    "animation": {
+      "type": "boolean",
+      "title": "Animation",
+      "description": "Gliding bars, delta flash, reset sparkle; off = a calm, static line",
+      "default": true
+    },
+    "sound": {
+      "type": "boolean",
+      "title": "Sound",
+      "description": "A chime at 90/100 % and on reset",
+      "default": false
+    },
+    "toasts": {
+      "type": "boolean",
+      "title": "Toasts",
+      "description": "A toast at 50/80/90/100 %, once per window",
+      "default": true
+    },
+    "face": {
+      "type": "boolean",
+      "title": "Face",
+      "description": "An emoji that follows your pace",
+      "default": false
+    }
+  },
+  "author": {
+    "name": "Martin Pfeffer (original usage-bars)",
+    "url": "https://github.com/pepperonas/usage-bars"
+  },
+  "license": "MIT",
+  "keywords": [
+    "mod",
+    "function-hooks",
+    "ui",
+    "usage",
+    "rate-limits",
+    "status"
+  ]
+}
